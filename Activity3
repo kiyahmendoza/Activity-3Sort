@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Activity 3</title>
+</head>
+<body>
+
+    <h2 style= "color: darkblue;">Sort the Entered Array</h2>
+    <hr>
+    <label>Enter numbers (Please separate with comma):</label><br><br>
+    <input type="text" id="arrayInput"><br><br>
+    <button onclick="sortArray()">Sort</button>
+    <hr>
+    <h4>Original Array:</h4>
+    <div id="originalOutput"></div>
+    <h4>Sorted Array:</h4>
+    <div id="sortedOutput"></div>
+
+    <script>
+        function sortArray() {
+            let rawInput = document.getElementById("arrayInput").value;
+            let origDiv = document.getElementById("originalOutput");
+            let sortedDiv = document.getElementById("sortedOutput");
+            origDiv.innerHTML = "";
+            sortedDiv.innerHTML = "";
+            let numbers = [];
+            let currentNum = "";
+
+            for (let i = 0; i < rawInput.length; i++) {
+                if (rawInput[i] === ',') {
+                    if (currentNum.trim() !== "") {
+                        numbers[numbers.length] = Number(currentNum.trim());
+                    }
+                    currentNum = "";
+                } else {
+                    currentNum += rawInput[i];
+                }
+            }
+            if (currentNum.trim() !== "") {
+                numbers[numbers.length] = Number(currentNum.trim());
+            }
+            for (let k = 0; k < numbers.length; k++) {
+                origDiv.innerHTML += "Index " + k + " : " + numbers[k] + "<br>";
+            }
+            let sortedNumbers = [];
+            for (let m = 0; m < numbers.length; m++) {
+                sortedNumbers[m] = numbers[m];
+            }
+            let len = sortedNumbers.length;
+            for (let i = 0; i < len - 1; i++) {
+                let minIndex = i;
+
+                for (let j = i + 1; j < len; j++) {
+                    if (sortedNumbers[j] < sortedNumbers[minIndex]) {
+                        minIndex = j; 
+                    }
+                }
+                if (minIndex !== i) {
+                    let temp = sortedNumbers[i];
+                    sortedNumbers[i] = sortedNumbers[minIndex];
+                    sortedNumbers[minIndex] = temp;
+                }
+            }
+            for (let n = 0; n < sortedNumbers.length; n++) {
+                sortedDiv.innerHTML += "Index " + n + " : " + sortedNumbers[n] + "<br>";
+            }
+        }
+    </script>
+
+</body>
+</html>
